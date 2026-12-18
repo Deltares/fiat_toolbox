@@ -62,9 +62,8 @@ def get_fiat_columns(fiat_version: str = "0.2") -> FiatColumns:
     Raises:
     ValueError: If the specified version is not supported.
     Supported Versions:
-    - "1.0" and greater: Delft-FIAT v1 schema (single object_type; ground_flht +
-      ground_elevtn remain as FloodAdapt working columns and a separate
-      ``elevation`` column is materialised at write-time for the binary).
+    - "1.0" and greater: Delft-FIAT v1 schema (single object_type; floor height
+      in ``agl`` and ground elevation in ``amsl``, as the binary reads them).
     - "0.2"–"0.2.x": v0.2 snake-case schema (primary/secondary_object_type,
       ground_flht + ground_elevtn).
     - "0.1.0rc2": Display-name schema.
@@ -78,11 +77,11 @@ def get_fiat_columns(fiat_version: str = "0.2") -> FiatColumns:
             # v1 has a single object_type column; secondary is intentionally unset.
             primary_object_type="object_type",
             extraction_method="extract_method",
-            # v1 FIAT reads floor height as "elevation" and ground elevation as
-            # "reference" (the latter only for flood.level mode). Mapping these
-            # directly via FiatColumns eliminates any materialization step.
-            ground_floor_height="elevation",
-            ground_elevation="reference",
+            # v1 FIAT reads floor height as "agl" and ground elevation as "amsl"
+            # (the latter only for flood.level mode). Mapping these directly via
+            # FiatColumns eliminates any materialization step.
+            ground_floor_height="agl",
+            ground_elevation="amsl",
             damage_function="fn_damage_{name}",
             max_potential_damage="max_damage_{name}",
             aggregation_label="aggregation_label:{name}",
